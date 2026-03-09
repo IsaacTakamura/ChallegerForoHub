@@ -1,0 +1,11 @@
+package com.aluracursos.Challenge.Foro.Hub.repository;
+
+import com.aluracursos.Challenge.Foro.Hub.model.Topico;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TopicoRepository extends JpaRepository<Topico,Long> {
+    boolean existsByTituloAndMensaje(String titulo, String mensaje);
+
+    boolean existsByTituloAndMensajeAndIdNot(String titulo, String mensaje, Long id);
+}
+
